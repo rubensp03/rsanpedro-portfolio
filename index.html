@@ -1,63 +1,400 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rubén San Pedro Barquín | Ingeniero Informático</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <header>
-        <div class="logo">Rubén San Pedro</div>
-        <nav>
-            <ul>
-                <li><a href="#about">Sobre mí</a></li>
-                <li><a href="#experience">Trayectoria</a></li>
-                <li><a href="#projects">Proyectos</a></li>
-                <li><a href="#contact">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section id="about" class="hero">
-            <p class="greeting">Hola, soy</p>
-            <h1>Rubén San Pedro Barquín</h1>
-            <p class="subtitle">Ingeniero Informático especializado en Ciberseguridad.</p>
-            <p style="max-width: 600px; font-size: 1.2rem;">Apasionado por la seguridad ofensiva, infraestructuras en la nube y el desarrollo seguro. Construyendo soluciones robustas y escalables.</p>
-        </section>
+    <title>Rubén San Pedro | Cybersecurity & Software Engineer</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN for zero-build setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        primary: '#0ea5e9', // Sky 500
+                        secondary: '#38bdf8', // Sky 400
+                        dark: '#0f172a', // Slate 900
+                        card: '#1e293b', // Slate 800
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
         
-        <section id="experience">
-            <h2>Trayectoria Profesional</h2>
-            <div class="job">
-                <h3>Ingeniero Informático en Prácticas</h3>
-                <p style="color: var(--text-secondary);">Universidad de Cantabria (UNICAN) | Marzo 2026 – Mayo 2026</p>
-                <p>Prácticas intensivas en el ámbito de la ingeniería informática y sistemas.</p>
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .skill-badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background: rgba(56, 189, 248, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+            border-color: rgba(56, 189, 248, 0.5);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="font-mono text-xl font-bold tracking-tighter text-white hover:text-primary transition-colors">
+                        <span class="text-primary">></span> rSanPedro<span class="animate-pulse">_</span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#about" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Sobre mí</a>
+                        <a href="#experience" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Trayectoria</a>
+                        <a href="#projects" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Proyectos</a>
+                        <a href="#contact" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Contacto</a>
+                        <a href="cv1.pdf" target="_blank" class="border border-primary text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-md text-sm font-medium transition-all duration-300">Descargar CV</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-32 pb-20 lg:pt-48 lg:pb-32 min-h-screen flex items-center">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right" data-aos-duration="1000">
+                    <p class="text-primary font-mono mb-4">Hola, mi nombre es</p>
+                    <h1 class="text-5xl lg:text-7xl font-bold text-white mb-4 tracking-tight">Rubén San Pedro.</h1>
+                    <h2 class="text-3xl lg:text-5xl font-bold text-slate-400 mb-6">Asegurando el mundo digital.</h2>
+                    <p class="text-lg text-slate-400 max-w-xl mb-8 leading-relaxed">
+                        Soy Ingeniero Informático especializado en <span class="text-white font-medium">Sistemas y Ciberseguridad</span>. 
+                        Me apasiona el análisis de vulnerabilidades, el pentesting y la construcción de arquitecturas seguras. 
+                        Transformo problemas complejos en soluciones robustas y elegantes.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#projects" class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-md font-medium transition-colors">
+                            Ver proyectos
+                        </a>
+                        <a href="https://github.com/rsanpedro-portfolio" target="_blank" class="flex items-center gap-2 border border-slate-700 hover:border-slate-500 text-white px-6 py-3 rounded-md font-medium transition-colors">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden lg:flex justify-center" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <!-- Placeholder for profile image or abstract cybersecurity illustration -->
+                    <div class="relative w-80 h-80">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-primary to-purple-600 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+                        <div class="absolute inset-4 bg-card rounded-2xl border border-slate-700 flex items-center justify-center overflow-hidden transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                            <i class="fas fa-shield-halved text-8xl text-slate-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="py-20 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <h3 class="text-2xl font-bold text-white mb-10 flex items-center" data-aos="fade-up">
+                <span class="text-primary font-mono text-lg mr-3">01.</span> Habilidades Técnicas
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Ciberseguridad -->
+                <div class="bg-card p-6 rounded-xl border border-slate-800" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-user-secret text-3xl text-primary mb-4"></i>
+                    <h4 class="text-xl font-bold text-white mb-4">Ciberseguridad</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Pentesting</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Hacking Ético</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Seguridad Redes</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Burp Suite</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Metasploit</span>
+                    </div>
+                </div>
+
+                <!-- Desarrollo -->
+                <div class="bg-card p-6 rounded-xl border border-slate-800" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-code text-3xl text-primary mb-4"></i>
+                    <h4 class="text-xl font-bold text-white mb-4">Desarrollo</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">C/C++</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Java</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Python</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">JavaScript</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">TypeScript</span>
+                    </div>
+                </div>
+
+                <!-- Sistemas -->
+                <div class="bg-card p-6 rounded-xl border border-slate-800" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-server text-3xl text-primary mb-4"></i>
+                    <h4 class="text-xl font-bold text-white mb-4">Sistemas</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Linux (Debian/Arch)</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Bash Scripting</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Hardening</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Docker</span>
+                    </div>
+                </div>
+
+                <!-- Cloud & Redes -->
+                <div class="bg-card p-6 rounded-xl border border-slate-800" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-cloud text-3xl text-primary mb-4"></i>
+                    <h4 class="text-xl font-bold text-white mb-4">Cloud & Redes</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">AWS</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Wireshark</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Nmap</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-xs font-mono">Git</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience" class="py-24">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-white mb-12 flex items-center" data-aos="fade-right">
+                <span class="text-primary font-mono text-xl mr-3">02.</span> Trayectoria y Formación
+            </h3>
+            
+            <div class="relative border-l border-slate-700 ml-4 md:ml-6 space-y-12">
+                <!-- Job -->
+                <div class="relative pl-8" data-aos="fade-up">
+                    <div class="absolute w-4 h-4 bg-primary rounded-full -left-[9px] top-1 border-4 border-dark"></div>
+                    <h4 class="text-xl font-bold text-white">Ingeniero Informático en Prácticas</h4>
+                    <p class="text-primary font-mono text-sm mb-3">Marzo 2026 – Mayo 2026 | Universidad de Cantabria (UNICAN)</p>
+                    <p class="text-slate-400">Prácticas en el ámbito de la ingeniería informática, aplicando conocimientos teóricos en entornos prácticos y resolviendo problemas reales.</p>
+                </div>
+
+                <!-- Degree -->
+                <div class="relative pl-8" data-aos="fade-up">
+                    <div class="absolute w-4 h-4 bg-slate-600 rounded-full -left-[9px] top-1 border-4 border-dark"></div>
+                    <h4 class="text-xl font-bold text-white">Grado en Ingeniería Informática</h4>
+                    <p class="text-primary font-mono text-sm mb-3">Sept 2022 – Actualidad | Universidad de Cantabria (UNICAN)</p>
+                    <p class="text-slate-400">Especialización (Mención) en Computadores. Desarrollo de sólida base técnica en bajo nivel, arquitectura y sistemas.</p>
+                </div>
+
+                <!-- Previous Degree -->
+                <div class="relative pl-8" data-aos="fade-up">
+                    <div class="absolute w-4 h-4 bg-slate-600 rounded-full -left-[9px] top-1 border-4 border-dark"></div>
+                    <h4 class="text-xl font-bold text-white">Ingeniería de Telecomunicaciones (1er año)</h4>
+                    <p class="text-primary font-mono text-sm mb-3">2021 – 2022 | Universidad de Cantabria (UNICAN)</p>
+                    <p class="text-slate-400">Adquisición de bases sólidas en física, matemáticas y teoría de la señal.</p>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="mt-16 bg-card p-8 rounded-xl border border-slate-800" data-aos="fade-up">
+                <h4 class="text-xl font-bold text-white mb-6 flex items-center">
+                    <i class="fas fa-certificate text-primary mr-3"></i> Certificaciones
+                </h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <i class="fas fa-chevron-right text-primary mt-1 mr-3 text-sm"></i>
+                        <div>
+                            <span class="text-white font-medium">Certified Penetration Testing Specialist (CPTS)</span>
+                            <p class="text-sm text-slate-400">HackTheBox Academy (En preparación)</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-chevron-right text-primary mt-1 mr-3 text-sm"></i>
+                        <div>
+                            <span class="text-white font-medium">Cambridge First Certificate in English (B2)</span>
+                            <p class="text-sm text-slate-400">(2025)</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-white mb-12 flex items-center" data-aos="fade-right">
+                <span class="text-primary font-mono text-xl mr-3">03.</span> Proyectos Destacados
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-card rounded-xl border border-slate-800 overflow-hidden flex flex-col h-full" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-8 flex-grow">
+                        <div class="flex justify-between items-start mb-6">
+                            <i class="far fa-folder text-4xl text-primary"></i>
+                            <a href="https://lic100.es" target="_blank" class="text-slate-400 hover:text-white transition-colors">
+                                <i class="fas fa-external-link-alt text-xl"></i>
+                            </a>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3 hover:text-primary transition-colors">
+                            <a href="https://lic100.es" target="_blank">Web Comercial Barbería</a>
+                        </h4>
+                        <p class="text-slate-400 mb-6">
+                            Landing page y sitio web profesional desarrollado íntegramente para un cliente privado (Lic100.es). Diseñado para optimizar la presencia online del negocio, con un enfoque moderno y rápido. Programado y desplegado de principio a fin.
+                        </p>
+                    </div>
+                    <div class="px-8 pb-8 mt-auto">
+                        <ul class="flex flex-wrap gap-3 font-mono text-xs text-slate-500">
+                            <li>HTML/CSS</li>
+                            <li>JavaScript</li>
+                            <li>Web Hosting</li>
+                            <li>Despliegue</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-card rounded-xl border border-slate-800 overflow-hidden flex flex-col h-full" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-8 flex-grow">
+                        <div class="flex justify-between items-start mb-6">
+                            <i class="far fa-folder text-4xl text-primary"></i>
+                            <a href="https://boda.lic100.es" target="_blank" class="text-slate-400 hover:text-white transition-colors">
+                                <i class="fas fa-external-link-alt text-xl"></i>
+                            </a>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3 hover:text-primary transition-colors">
+                            <a href="https://boda.lic100.es" target="_blank">Invitación Online de Boda</a>
+                        </h4>
+                        <p class="text-slate-400 mb-6">
+                            Aplicación web interactiva que funciona como invitación de boda para el mismo cliente. Un proyecto personal y creativo que requiere un diseño cuidado, animaciones y adaptación impecable a dispositivos móviles.
+                        </p>
+                    </div>
+                    <div class="px-8 pb-8 mt-auto">
+                        <ul class="flex flex-wrap gap-3 font-mono text-xs text-slate-500">
+                            <li>Frontend</li>
+                            <li>Responsive Design</li>
+                            <li>UI/UX</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
             
-            <h2>Educación</h2>
-            <div class="job">
-                <h3>Grado en Ingeniería Informática</h3>
-                <p style="color: var(--text-secondary);">Universidad de Cantabria (UNICAN) | 2022 – Actualidad (4.º año)</p>
-                <p>Mención en Computadores.</p>
+            <div class="mt-16 text-center" data-aos="fade-in">
+                <a href="https://github.com/rsanpedro-portfolio" target="_blank" class="inline-block border border-primary text-primary hover:bg-primary hover:text-white px-6 py-3 rounded-md font-medium transition-colors">
+                    Ver más proyectos en GitHub
+                </a>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section id="projects">
-            <h2>Proyectos Destacados</h2>
-            <div class="project-card">
-                <h3><a href="https://lic100.es" target="_blank">lic100.es</a></h3>
-                <p>Web profesional para barbería, desarrollada y desplegada por mí.</p>
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 text-center">
+        <div class="max-w-2xl mx-auto px-6 lg:px-8" data-aos="fade-up">
+            <p class="text-primary font-mono mb-4">04. ¿Qué es lo siguiente?</p>
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Ponte en contacto</h2>
+            <p class="text-slate-400 mb-10 text-lg">
+                Actualmente estoy enfocado en terminar mi grado y profundizar en ciberseguridad, pero mi bandeja de entrada siempre está abierta. Ya sea que tengas una pregunta, una propuesta de proyecto o simplemente quieras saludar.
+            </p>
+            <a href="mailto:rsanpedrobarquin@gmail.com" class="inline-block bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-4 rounded-md font-medium text-lg transition-all duration-300">
+                Escríbeme un email
+            </a>
+            
+            <div class="mt-16 flex justify-center space-x-6">
+                <a href="https://github.com/" target="_blank" class="text-slate-400 hover:text-primary text-2xl transition-colors">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://linkedin.com/" target="_blank" class="text-slate-400 hover:text-primary text-2xl transition-colors">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="cv1.pdf" target="_blank" class="text-slate-400 hover:text-primary text-2xl transition-colors" title="Descargar CV">
+                    <i class="fas fa-file-pdf"></i>
+                </a>
             </div>
-            <div class="project-card">
-                <h3><a href="https://boda.lic100.es" target="_blank">boda.lic100.es</a></h3>
-                <p>Invitación online interactiva para evento.</p>
-            </div>
-        </section>
-        <section id="contact">
-            <h2>Contacto</h2>
-            <p>rsanpedrobarquin@gmail.com</p>
-        </section>
-    </main>
-    <script src="js/main.js"></script>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <p class="text-slate-500 font-mono text-sm">
+                Diseñado & Construido por Rubén San Pedro
+            </p>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize animations
+        AOS.init({
+            once: true,
+            offset: 100,
+        });
+
+        // Navbar blur on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
 </body>
 </html>
